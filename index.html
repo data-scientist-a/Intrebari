@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intrabari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script>
+        // Check answers and display results
+        function checkAnswers() {
+            const correctAnswers = {
+                q1: 'a',
+                q2: 'b',
+                q3: 'c',
+                q4: 'b',
+                q5: 'a',
+                q6: 'c',
+                q7: 'b',
+                q8: 'a',
+                q9: 'c',
+                q10: 'b',
+                q11: 'd',
+                q12: 'a',
+                q13: 'c',
+                q14: 'b',
+                q15: 'd',
+                q16: 'a'
+            };
+
+            let score = 0;
+            let totalQuestions = Object.keys(correctAnswers).length;
+            let unanswered = 0;
+
+            for (let question in correctAnswers) {
+                const selected = document.querySelector(`input[name="${question}"]:checked`);
+                const feedbackEl = document.querySelector(`.feedback-${question}`);
+                
+                if (!selected) {
+                    unanswered++;
+                    feedbackEl.textContent = '⊘ Not answered';
+                    feedbackEl.classList.add('unanswered');
+                } else if (selected.value === correctAnswers[question]) {
+                    score++;
+                    feedbackEl.textContent = '✓ Correct!';
+                    feedbackEl.classList.add('correct');
+                } else {
+                    feedbackEl.textContent = '✗ Incorrect';
+                    feedbackEl.classList.add('incorrect');
+                }
+            }
+
+            const percentage = Math.round((score / totalQuestions) * 100);
+            let resultClass = '';
+            let resultMessage = '';
+
+            if (percentage >= 90) {
+                resultClass = 'excellent';
+                resultMessage = 'Felicitari! Esti un campion in domeniu! 🏆';
+            } else if (percentage >= 80) {
+                resultClass = 'excellent';
+                resultMessage = 'Admirabil! Ai cunostinte impresionante! 🌟';
+            } else if (percentage >= 70) {
+                resultClass = 'good';
+                resultMessage = 'Bravo! Stii o buna parte din domeniu. ⭐';
+            } else if (percentage >= 60) {
+                resultClass = 'good';
+                resultMessage = 'Efort bun! Continua sa inveti si vei cunoaste. 📚';
+            } else if (percentage >= 50) {
+                resultClass = 'fair';
+                resultMessage = 'Incercarea e buna! Revizueste si revin-o! 💪';
+            } else {
+                resultClass = 'needswork';
+                resultMessage = 'Continua sa exersezi! Studiul ia timp! 🚀';
+            }
+
+            document.getElementById('results').innerHTML = 
+                `<div class="results-content results-${resultClass}">
+                    <h2>Test finalizat</h2>
+                    <p class="score-display">Ai marcat  <strong>${score}/${totalQuestions}</strong></p>
+                    <p class="percentage-display">${percentage}%</p>
+                    <p class="result-message">${resultMessage}</p>
+                    ${unanswered > 0 ? `<p class="unanswered-note">Note: ${unanswered} question(s) were not answered</p>` : ''}
+                </div>`;
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('results').style.display = 'none';
+            document.querySelectorAll('[class^="feedback-"]').forEach(el => {
+                el.textContent = '';
+                el.classList.remove('correct', 'incorrect', 'unanswered');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Calculate and display progress
+        function updateProgress() {
+            const total = 16;
+            const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = Math.round((answered / total) * 100);
+            document.querySelector('.progress-bar').style.width = percentage + '%';
+            document.querySelector('.progress-text').textContent = `${answered}/${total} answered`;
+        }
+
+        // Add event listeners for progress tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', updateProgress);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="background-decoration"></div>
+    
+    <div class="jumbotron">
+        <h1>Test!</h1>
+        <p>Testeaza-ti cunostintele!</p>
+        <div class="subtitle-line"></div>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-container">
+            <div class="progress-bar" style="width: 0%"></div>
+        </div>
+        <p class="progress-text">0/16 raspunse</p>
+    </div>
+
+    <div class="container">
+        <form id="quizForm">
+            <div class="section">
+                <h2>Evaluarea cunostintelor</h2>
+
+                <!-- Question 1 -->
+                <div class="question">
+                    <div class="question-number">1</div>
+                    <h3>Care este capitala Etiopiei?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> Addis Ababa</label>
+                        <label><input type="radio" name="q1" value="b"> Rabat</label>
+                        <label><input type="radio" name="q1" value="c"> Dakar</label>
+                        <label><input type="radio" name="q1" value="d"> Accra</label>
+                    </div>
+                    <p class="feedback feedback-q1"></p>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question">
+                    <div class="question-number">2</div>
+                    <h3>Care este a cincea planeta de la soare?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> Mercur</label>
+                        <label><input type="radio" name="q2" value="b"> Jupiter</label>
+                        <label><input type="radio" name="q2" value="c"> Neptun</label>
+                        <label><input type="radio" name="q2" value="d"> Saturn</label>
+                    </div>
+                    <p class="feedback feedback-q2"></p>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question">
+                    <div class="question-number">3</div>
+                    <h3>What is 15 × 8?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> 100</label>
+                        <label><input type="radio" name="q3" value="b"> 110</label>
+                        <label><input type="radio" name="q3" value="c"> 120</label>
+                        <label><input type="radio" name="q3" value="d"> 130</label>
+                    </div>
+                    <p class="feedback feedback-q3"></p>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question">
+                    <div class="question-number">4</div>
+                    <h3>Who wrote Romeo and Juliet?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> Jane Austen</label>
+                        <label><input type="radio" name="q4" value="b"> William Shakespeare</label>
+                        <label><input type="radio" name="q4" value="c"> Charles Dickens</label>
+                        <label><input type="radio" name="q4" value="d"> Mark Twain</label>
+                    </div>
+                    <p class="feedback feedback-q4"></p>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question">
+                    <div class="question-number">5</div>
+                    <h3>What is the smallest ocean?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> Arctic Ocean</label>
+                        <label><input type="radio" name="q5" value="b"> Indian Ocean</label>
+                        <label><input type="radio" name="q5" value="c"> Atlantic Ocean</label>
+                        <label><input type="radio" name="q5" value="d"> Southern Ocean</label>
+                    </div>
+                    <p class="feedback feedback-q5"></p>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question">
+                    <div class="question-number">6</div>
+                    <h3>What is the chemical symbol for Gold?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> Go</label>
+                        <label><input type="radio" name="q6" value="b"> Gd</label>
+                        <label><input type="radio" name="q6" value="c"> Au</label>
+                        <label><input type="radio" name="q6" value="d"> Ag</label>
+                    </div>
+                    <p class="feedback feedback-q6"></p>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question">
+                    <div class="question-number">7</div>
+                    <h3>In what year did the Titanic sink?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> 1910</label>
+                        <label><input type="radio" name="q7" value="b"> 1912</label>
+                        <label><input type="radio" name="q7" value="c"> 1915</label>
+                        <label><input type="radio" name="q7" value="d"> 1920</label>
+                    </div>
+                    <p class="feedback feedback-q7"></p>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question">
+                    <div class="question-number">8</div>
+                    <h3>What is the largest mammal in the world?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> Blue Whale</label>
+                        <label><input type="radio" name="q8" value="b"> African Elephant</label>
+                        <label><input type="radio" name="q8" value="c"> Giraffe</label>
+                        <label><input type="radio" name="q8" value="d"> Hippopotamus</label>
+                    </div>
+                    <p class="feedback feedback-q8"></p>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question">
+                    <div class="question-number">9</div>
+                    <h3>Which country is home to the Great Wall?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> Japan</label>
+                        <label><input type="radio" name="q9" value="b"> India</label>
+                        <label><input type="radio" name="q9" value="c"> China</label>
+                        <label><input type="radio" name="q9" value="d"> Korea</label>
+                    </div>
+                    <p class="feedback feedback-q9"></p>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question">
+                    <div class="question-number">10</div>
+                    <h3>How many sides does a hexagon have?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> 5</label>
+                        <label><input type="radio" name="q10" value="b"> 6</label>
+                        <label><input type="radio" name="q10" value="c"> 7</label>
+                        <label><input type="radio" name="q10" value="d"> 8</label>
+                    </div>
+                    <p class="feedback feedback-q10"></p>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="question">
+                    <div class="question-number">11</div>
+                    <h3>What is the smallest country in the world by area?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> Monaco</label>
+                        <label><input type="radio" name="q11" value="b"> Liechtenstein</label>
+                        <label><input type="radio" name="q11" value="c"> Malta</label>
+                        <label><input type="radio" name="q11" value="d"> Vatican City</label>
+                    </div>
+                    <p class="feedback feedback-q11"></p>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question">
+                    <div class="question-number">12</div>
+                    <h3>Who painted the Mona Lisa?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> Leonardo da Vinci</label>
+                        <label><input type="radio" name="q12" value="b"> Michelangelo</label>
+                        <label><input type="radio" name="q12" value="c"> Raphael</label>
+                        <label><input type="radio" name="q12" value="d"> Donatello</label>
+                    </div>
+                    <p class="feedback feedback-q12"></p>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question">
+                    <div class="question-number">13</div>
+                    <h3>Which element has the atomic number 6?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> Oxygen</label>
+                        <label><input type="radio" name="q13" value="b"> Nitrogen</label>
+                        <label><input type="radio" name="q13" value="c"> Carbon</label>
+                        <label><input type="radio" name="q13" value="d"> Helium</label>
+                    </div>
+                    <p class="feedback feedback-q13"></p>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="question">
+                    <div class="question-number">14</div>
+                    <h3>In which year did the first modern Olympics occur?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> 1892</label>
+                        <label><input type="radio" name="q14" value="b"> 1896</label>
+                        <label><input type="radio" name="q14" value="c"> 1900</label>
+                        <label><input type="radio" name="q14" value="d"> 1904</label>
+                    </div>
+                    <p class="feedback feedback-q14"></p>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="question">
+                    <div class="question-number">15</div>
+                    <h3>What is the capital of Australia?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> Sydney</label>
+                        <label><input type="radio" name="q15" value="b"> Melbourne</label>
+                        <label><input type="radio" name="q15" value="c"> Brisbane</label>
+                        <label><input type="radio" name="q15" value="d"> Canberra</label>
+                    </div>
+                    <p class="feedback feedback-q15"></p>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="question">
+                    <div class="question-number">16</div>
+                    <h3>Which Shakespeare play features the character Macbeth?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="a"> Macbeth</label>
+                        <label><input type="radio" name="q16" value="b"> Hamlet</label>
+                        <label><input type="radio" name="q16" value="c"> Othello</label>
+                        <label><input type="radio" name="q16" value="d"> King Lear</label>
+                    </div>
+                    <p class="feedback feedback-q16"></p>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-primary" onclick="checkAnswers()">✓ Submit Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">↻ Reset Quiz</button>
+            </div>
+        </form>
+
+        <div id="results" style="display: none;"></div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 Premium Quiz Platform | Elegantly Designed</p>
+    </footer>
+</body>
+</html>
